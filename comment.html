@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body{
+            background: linear-gradient(to top, black, lightblue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="myText"  placeholder="Enter your comment..."></textarea>
+    <p id="wordCount">0/30 used</p>
+        <script>
+        const textarea=document.getElementById("myText");
+        const wordCountDisplay=document.getElementById("wordCount");
+        const maxWords=30;
+        textarea.addEventListener("input",function(){
+        let words=this.value.trim().split(/\s+/).filter(word =>word.length>0);
+        if (words.length>maxWords){
+            words=words.slice(0,maxWords);
+            this.value=words.join(" ");
+        }
+            wordCountDisplay.textContent=`${words.length}/ ${maxWords} words used`;
+        });
+        </script>
+</body>
+</html>
